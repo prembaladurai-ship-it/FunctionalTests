@@ -10,7 +10,16 @@ describe('example to-do app', () => {
     });
 
     it('should login and land on the home page', () => {
-        loginPage.login('test1234@test1234.com', 'test1234');
+        // Using Cypress environment variables for credentials
+        // Set in cypress.config.js or via command line: cypress run --env TEST_EMAIL=xxx,TEST_PASSWORD=xxx
+        const email = Cypress.env('TEST_EMAIL') || 'test1234@test1234.com';
+        const password = Cypress.env('TEST_PASSWORD') || 'test1234';
+        
+        if (!Cypress.env('TEST_EMAIL')) {
+            cy.log('WARNING: TEST_EMAIL not set in environment. Using default.');
+        }
+        
+        loginPage.login(email, password);
         homePage.getTitle().should('have.string', 'Automation Exercise');
     });
 });
